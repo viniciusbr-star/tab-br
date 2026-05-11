@@ -16,6 +16,8 @@ import Perfil from "./screens/Perfil";
 
 import Detalhes from "./screens/Detalhes";
 
+import Ongs from "./screens/Ongs";
+
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -31,8 +33,7 @@ function TabIcon({
 }) {
   return (
     <View style={[tabStyles.iconWrap, focused && tabStyles.iconWrapActive]}>
-      <Text style={tabStyles.emoji}>{emoji}</Text>
-
+      <Text style={{ fontSize: 24, color: "#000" }}>{emoji}</Text>
       {focused && <Text style={tabStyles.label}>{label}</Text>}
     </View>
   );
@@ -87,6 +88,17 @@ function TabNavigator({ route }: any) {
           ),
         }}
       />
+
+      <Tab.Screen
+        name="ongs"
+        component={Ongs}
+        options={{
+          title: "ONGs",
+          tabBarIcon: ({ focused }) => (
+            <TabIcon emoji="🏠" label="ONGs" focused={focused} />
+          ),
+        }}
+      />
     </Tab.Navigator>
   );
 }
@@ -97,7 +109,6 @@ export default function AppNavigation() {
       <Stack.Screen name="Login" component={Login} />
 
       <Stack.Screen name="MainTabs" component={TabNavigator} />
-
       <Stack.Screen
         name="PetDetalhes"
         component={Detalhes}
