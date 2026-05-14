@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from "react";
 
 import {
-    Alert,
-    Animated,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Alert,
+  Animated,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 import { CompositeScreenProps } from "@react-navigation/native";
@@ -28,6 +28,13 @@ type Props = CompositeScreenProps<
 // ===== DADOS DO MENU =====
 
 const MENU_ITEMS = [
+  {
+    emoji: "✨",
+    label: "Editar Interesses",
+    sub: "Escolha suas causas favoritas",
+    action: "interesses",
+  },
+
   {
     emoji: "❤️",
     label: "Meus Favoritos",
@@ -67,10 +74,6 @@ const MENU_ITEMS = [
 ];
 
 export default function Perfil({ route, navigation }: Props) {
-  // ===== OBTÉM NOME DO USUÁRIO =====
-
-  // Usa operador || para valor padrão caso não exista
-
   const usuario = route.params?.usuario || "Visitante";
 
   // ===== ANIMAÇÕES =====
@@ -80,8 +83,6 @@ export default function Perfil({ route, navigation }: Props) {
   const slideAnim = useRef(new Animated.Value(30)).current;
 
   const avatarScale = useRef(new Animated.Value(0.7)).current;
-
-  // ===== ANIMAÇÕES DE ENTRADA =====
 
   useEffect(() => {
     Animated.parallel([
@@ -153,8 +154,6 @@ export default function Perfil({ route, navigation }: Props) {
     );
   };
 
-  // ===== FUNÇÃO GENÉRICA PARA ITENS DO MENU =====
-
   const handleMenuItem = (action: string) => {
     Alert.alert(
       "Em breve!",
@@ -163,19 +162,26 @@ export default function Perfil({ route, navigation }: Props) {
     );
   };
 
-  // ===== OBTÉM PRIMEIRA LETRA DO NOME =====
-
-  // .charAt(0) pega o primeiro caractere
-
-  // .toUpperCase() converte para maiúscula
-
   const inicial = usuario.charAt(0).toUpperCase();
+
+  const handleEditarInteresses = () => {
+    console.log("Tentando abrir o Alert...");
+    Alert.alert(
+      "Editar Interesses",
+      "Quais causas você prefere apoiar?",
+      [
+        { text: "Educação", onPress: () => console.log("Educação") },
+        { text: "Meio Ambiente", onPress: () => console.log("Meio Ambiente") },
+        { text: "Saúde", onPress: () => console.log("Saúde") },
+        { text: "Cancelar", style: "cancel" },
+      ],
+      { cancelable: true },
+    );
+  };
 
   return (
     <View style={styles.root}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* ===== HEADER COM FUNDO DECORATIVO ===== */}
-
         <View style={styles.headerBg}>
           <View style={styles.blobHeader1} />
 
@@ -193,16 +199,12 @@ export default function Perfil({ route, navigation }: Props) {
             },
           ]}
         >
-          {/* ===== AVATAR DO USUÁRIO ===== */}
-
           <Animated.View
             style={[styles.avatarArea, { transform: [{ scale: avatarScale }] }]}
           >
             <View style={styles.avatarCircle}>
               <Text style={styles.avatarText}>{inicial}</Text>
             </View>
-
-            {/* Badge decorativo */}
 
             <View style={styles.avatarBadge}>
               <Text style={styles.avatarBadgeText}>🐾</Text>
@@ -213,8 +215,6 @@ export default function Perfil({ route, navigation }: Props) {
 
           <Text style={styles.userSub}>Adotante em potencial</Text>
 
-          {/* ===== CARD DE ESTATÍSTICAS ===== */}
-
           <View style={styles.statsCard}>
             {[
               { val: "3", label: "Favoritos", emoji: "❤️" },
@@ -224,8 +224,6 @@ export default function Perfil({ route, navigation }: Props) {
               { val: "0", label: "Adotados", emoji: "🏡" },
             ].map((s, i) => (
               <React.Fragment key={i}>
-                {/* Adiciona divisor entre stats, exceto antes do primeiro */}
-
                 {i > 0 && <View style={styles.statDivider} />}
 
                 <View style={styles.stat}>
@@ -238,8 +236,6 @@ export default function Perfil({ route, navigation }: Props) {
               </React.Fragment>
             ))}
           </View>
-
-          {/* ===== CARD DE DICA ===== */}
 
           <View style={styles.tipCard}>
             <Text style={styles.tipEmoji}>💡</Text>
@@ -254,47 +250,42 @@ export default function Perfil({ route, navigation }: Props) {
             </View>
           </View>
 
-          {/* ===== MENU DE OPÇÕES ===== */}
-
           <Text style={styles.menuTitle}>Minha conta</Text>
 
           <View style={styles.menuCard}>
-            {MENU_ITEMS.map((item, i) => (
+            {MENU_ITEMS.map((item, index) => (
               <TouchableOpacity
-                key={i}
+                key={index}
                 style={[
                   styles.menuItem,
-
-                  // Adiciona borda inferior, exceto no último item
-
-                  i < MENU_ITEMS.length - 1 && styles.menuItemBorder,
+                  index !== MENU_ITEMS.length - 1 && styles.menuItemBorder,
                 ]}
-                onPress={() => handleMenuItem(item.action)}
-                activeOpacity={0.7}
+                onPress={() => {
+                  console.log("Clicou em:", item.label);
+                  if (item.label === "Editar Interesses") {
+                    handleEditarInteresses();
+                  } else {
+                    console.log("Navegar para:", item.action);
+                  }
+                }}
               >
                 <Text style={styles.menuEmoji}>{item.emoji}</Text>
-
                 <View style={styles.menuText}>
                   <Text style={styles.menuLabel}>{item.label}</Text>
-
                   <Text style={styles.menuSub}>{item.sub}</Text>
                 </View>
-
-                {/* Seta indicadora */}
-
                 <Text style={styles.menuArrow}>›</Text>
               </TouchableOpacity>
             ))}
           </View>
-
-          {/* ===== BOTÃO DE LOGOUT ===== */}
 
           <TouchableOpacity
             style={styles.logoutBtn}
             onPress={handleLogout}
             activeOpacity={0.85}
           >
-            <Text style={styles.logoutText}>Sair da conta</Text>
+            {/*Adicionar a Função sair da conta*/}
+            <Text style={styles.logoutText}>Sair da Conta</Text>
           </TouchableOpacity>
 
           <Text style={styles.version}>PetAdopt v1.0.0 · Feito com 🐾</Text>

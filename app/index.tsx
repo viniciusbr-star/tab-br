@@ -1,25 +1,17 @@
-import React from "react";
-
-import { Platform, StyleSheet, Text, View } from "react-native";
-
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React from "react";
+import { Platform, StyleSheet, Text, View } from "react-native";
 import { RootStackParamList, TabParamList } from "./types/navigation";
 
-import Login from "./screens/Login";
-
+// Telas
+import Detalhes from "./screens/Detalhes";
 import Home from "./screens/Home";
-
+import Login from "./screens/Login";
+import Ongs from "./screens/Ongs";
 import Perfil from "./screens/Perfil";
 
-import Detalhes from "./screens/Detalhes";
-
-import Ongs from "./screens/Ongs";
-
 const Stack = createNativeStackNavigator<RootStackParamList>();
-
 const Tab = createBottomTabNavigator<TabParamList>();
 
 function TabIcon({
@@ -33,31 +25,14 @@ function TabIcon({
 }) {
   return (
     <View style={[tabStyles.iconWrap, focused && tabStyles.iconWrapActive]}>
-      <Text style={{ fontSize: 24, color: "#000" }}>{emoji}</Text>
+      <Text style={{ fontSize: 24 }}>{emoji}</Text>
       {focused && <Text style={tabStyles.label}>{label}</Text>}
     </View>
   );
 }
 
-const tabStyles = StyleSheet.create({
-  iconWrap: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 25,
-    gap: 8,
-  },
-
-  iconWrapActive: { backgroundColor: "#3D2314" },
-
-  emoji: { fontSize: 26 },
-
-  label: { fontSize: 16, fontWeight: "700", color: "#FFF" },
-});
-
 function TabNavigator({ route }: any) {
-  const usuario = route?.params?.usuario || "Visitante";
+  const usuario = route.params?.usuario || "Vinícius";
 
   return (
     <Tab.Navigator
@@ -77,18 +52,6 @@ function TabNavigator({ route }: any) {
           ),
         }}
       />
-
-      <Tab.Screen
-        name="Perfil"
-        component={Perfil}
-        initialParams={{ usuario }}
-        options={{
-          tabBarIcon: ({ focused }) => (
-            <TabIcon emoji="👤" label="Perfil" focused={focused} />
-          ),
-        }}
-      />
-
       <Tab.Screen
         name="ongs"
         component={Ongs}
@@ -96,6 +59,16 @@ function TabNavigator({ route }: any) {
           title: "ONGs",
           tabBarIcon: ({ focused }) => (
             <TabIcon emoji="🏠" label="ONGs" focused={focused} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Perfil"
+        component={Perfil}
+        initialParams={{ usuario }}
+        options={{
+          tabBarIcon: ({ focused }) => (
+            <TabIcon emoji="👤" label="Perfil" focused={focused} />
           ),
         }}
       />
@@ -107,7 +80,6 @@ export default function AppNavigation() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Login" component={Login} />
-
       <Stack.Screen name="MainTabs" component={TabNavigator} />
       <Stack.Screen
         name="PetDetalhes"
@@ -116,9 +88,21 @@ export default function AppNavigation() {
           headerShown: true,
           headerTitle: "",
           headerStyle: { backgroundColor: "#FDF6EE" },
-          headerShadowVisible: false,
         }}
       />
     </Stack.Navigator>
   );
 }
+
+const tabStyles = StyleSheet.create({
+  iconWrap: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 25,
+    gap: 8,
+  },
+  iconWrapActive: { backgroundColor: "#3D2314" },
+  label: { fontSize: 16, fontWeight: "700", color: "#FFF" },
+});
